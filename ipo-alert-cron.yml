@@ -1,0 +1,21 @@
+name: IPO closing-day reminders
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  run-ipo-alert-cron:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger IPOmiss alert checker
+        env:
+          APP_URL: ${{ secrets.IPOMISS_APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          : "${APP_URL:?Add the IPOMISS_APP_URL repository secret}"
+          : "${CRON_SECRET:?Add the CRON_SECRET repository secret}"
+          curl --fail-with-body --silent --show-error --retry 2 --retry-delay 5 --max-time 60 \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            "${APP_URL%/}/api/cron"
