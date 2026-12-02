@@ -6,7 +6,7 @@ IPOmiss is a mobile-first Indian IPO watchlist and closing-day reminder app. It 
 
 ## Before launch
 
-- Node.js 20.19 or newer and npm.
+- Node.js 22.x and npm. `package.json` pins Vercel builds to Node 22 LTS for compatibility with the current Next.js version.
 - A GitHub repository and Vercel account.
 - A hosted PostgreSQL database (Supabase Postgres works).
 - A Resend account for email and/or a Meta WhatsApp Cloud API app for WhatsApp.
